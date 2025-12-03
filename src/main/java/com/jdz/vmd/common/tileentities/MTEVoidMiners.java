@@ -1,15 +1,16 @@
 package com.jdz.vmd.common.tileentities;
 
-import gregtech.api.GregTechAPI;
+import com.gtnewhorizon.structurelib.structure.IStructureDefinition;
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.enums.VoltageIndex;
 import gregtech.api.interfaces.metatileentity.IMetaTileEntity;
 import gregtech.api.interfaces.tileentity.IGregTechTileEntity;
 import gregtech.api.util.GTUtility;
 
 public class MTEVoidMiners {
 
-    public static class VMLV extends MTEVoidMinerEXBase {
+    public static class VMLV extends MTEVoidMinerEXBase<VMLV> {
 
         public VMLV(int aID, String aName, String aNameRegional) {
             super(aID, aName, aNameRegional, 4);
@@ -20,23 +21,28 @@ public class MTEVoidMiners {
         }
 
         @Override
-        protected ItemList getCasingBlockItem() {
+        public ItemList getItemList() {
             return ItemList.Casing_SolidSteel;
         }
 
         @Override
-        protected Materials getFrameMaterial() {
+        public Materials getMaterials() {
             return Materials.Steel;
         }
 
         @Override
-        protected int getCasingTextureIndex() {
-            return 16;
+        protected int getMinTier() {
+            return VoltageIndex.LV; // LV
         }
 
         @Override
-        protected int getMinTier() {
-            return 1; // LV
+        protected int getControllerTextureIndex() {
+            return GTUtility.getCasingTextureIndex(getItemList().getBlock(), 0);
+        }
+
+        @Override
+        public IStructureDefinition<VMLV> getStructureDefinition() {
+            return buildBaseStructureDefinition(VMLV.class);
         }
 
         @Override
@@ -46,7 +52,7 @@ public class MTEVoidMiners {
 
     }
 
-    public static class VMHV extends MTEVoidMinerEXBase {
+    public static class VMHV extends MTEVoidMinerEXBase<VMHV> {
 
         public VMHV(int aID, String aName, String aNameRegional) {
             super(aID, aName, aNameRegional, 8);
@@ -57,23 +63,28 @@ public class MTEVoidMiners {
         }
 
         @Override
-        protected ItemList getCasingBlockItem() {
+        public ItemList getItemList() {
             return ItemList.Casing_CleanStainlessSteel;
         }
 
         @Override
-        protected Materials getFrameMaterial() {
+        public Materials getMaterials() {
             return Materials.StainlessSteel;
         }
 
         @Override
-        protected int getCasingTextureIndex() {
-            return GTUtility.getCasingTextureIndex(GregTechAPI.sBlockCasings4, 1);
+        protected int getMinTier() {
+            return VoltageIndex.HV;
         }
 
         @Override
-        protected int getMinTier() {
-            return 3;
+        public IStructureDefinition<VMHV> getStructureDefinition() {
+            return buildBaseStructureDefinition(VMHV.class);
+        }
+
+        @Override
+        protected int getControllerTextureIndex() {
+            return GTUtility.getCasingTextureIndex(getItemList().getBlock(), 1);
         }
 
         @Override
@@ -83,7 +94,7 @@ public class MTEVoidMiners {
 
     }
 
-    public static class VMIV extends MTEVoidMinerEXBase {
+    public static class VMIV extends MTEVoidMinerEXBase<VMIV> {
 
         public VMIV(int aID, String aName, String aNameRegional) {
             super(aID, aName, aNameRegional, 16);
@@ -94,29 +105,33 @@ public class MTEVoidMiners {
         }
 
         @Override
-        protected ItemList getCasingBlockItem() {
+        public ItemList getItemList() {
             return ItemList.Casing_RobustTungstenSteel;
         }
 
         @Override
-        protected Materials getFrameMaterial() {
+        public Materials getMaterials() {
             return Materials.TungstenSteel;
         }
 
         @Override
-        protected int getCasingTextureIndex() {
-            return GTUtility.getCasingTextureIndex(GregTechAPI.sBlockCasings4, 0);
+        protected int getMinTier() {
+            return VoltageIndex.IV;
         }
 
         @Override
-        protected int getMinTier() {
-            return 5;
+        public IStructureDefinition<VMIV> getStructureDefinition() {
+            return buildBaseStructureDefinition(VMIV.class);
+        }
+
+        @Override
+        protected int getControllerTextureIndex() {
+            return GTUtility.getCasingTextureIndex(getItemList().getBlock(), 0);
         }
 
         @Override
         public IMetaTileEntity newMetaEntity(IGregTechTileEntity iGregTechTileEntity) {
             return new VMIV(this.mName, this.TIER_MULTIPLIER);
         }
-
     }
 }
